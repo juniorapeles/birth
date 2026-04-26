@@ -1,67 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aniversário de Rolê</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <canvas id="confete" aria-hidden="true"></canvas>
-  <div class="scene" aria-hidden="true">
-    <div class="guitar guitar-left">
-      <div class="guitar-neck"></div>
-      <div class="guitar-body">
-        <div class="guitar-hole"></div>
-        <div class="guitar-bridge"></div>
-        <span class="guitar-string string-1"></span>
-        <span class="guitar-string string-2"></span>
-        <span class="guitar-string string-3"></span>
-        <span class="guitar-string string-4"></span>
-      </div>
-    </div>
-
-    <div class="skate-track skate-track-one">
-      <div class="skate">
-        <div class="deck"></div>
-        <div class="truck truck-left"></div>
-        <div class="truck truck-right"></div>
-        <div class="wheel wheel-left"></div>
-        <div class="wheel wheel-right"></div>
-      </div>
-    </div>
-
-    <div class="skate-track skate-track-two">
-      <div class="skate alt">
-        <div class="deck"></div>
-        <div class="truck truck-left"></div>
-        <div class="truck truck-right"></div>
-        <div class="wheel wheel-left"></div>
-        <div class="wheel wheel-right"></div>
-      </div>
-    </div>
-  </div>
-
-  <main class="hero">
-    <section class="panel">
-      <p class="kicker">Violão, Ukulele e Skate</p>
-      <h1>Parabéns pra você, em ritmo de rolê</h1>
-      <p class="lead">
-        Um aniversário com clima de rua, cordas leves, manobras e festa tocando em loop no navegador.
-      </p>
-
-      <div class="scoreboard" aria-live="polite">
-        <span class="score-label">Verso da vez</span>
-        <p id="linha-musica">Clique em começar para puxar o som.</p>
-      </div>
-
-      <div class="actions">
-        <button id="play-btn" type="button">Começar homenagem</button>
-        <button id="stop-btn" type="button" disabled>Parar</button>
-      </div>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aniversário de Rolê</title>
+    <meta
+      name="description"
+      content="Uma homenagem de aniversário com violão, ukulele, skate e música tocando no navegador."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
