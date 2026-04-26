@@ -1,0 +1,544 @@
+:root {
+  --bg: #1f1a17;
+  --panel: rgba(44, 29, 21, 0.82);
+  --text: #fff6e9;
+  --muted: #e7c9a3;
+  --white: #fff0d4;
+  --line: rgba(255, 224, 179, 0.2);
+  --shadow: 0 24px 80px rgba(36, 21, 11, 0.42);
+  --accent: #ff9f43;
+  --accent-2: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 209, 102, 0.35), transparent 26%),
+    radial-gradient(circle at 20% 20%, rgba(255, 159, 67, 0.18), transparent 28%),
+    linear-gradient(135deg, #4f2d1f 0%, #1b1715 45%, #0f1b23 100%);
+  color: var(--text);
+}
+
+body {
+  overflow: hidden;
+}
+
+#confete,
+.scene {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene {
+  overflow: hidden;
+}
+
+#confete {
+  width: 100%;
+  height: 100%;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 168, 0.12), rgba(255, 255, 255, 0.03)),
+    var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 240, 212, 0.08);
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 9vw, 2.8rem);
+  line-height: 0.96;
+  text-wrap: balance;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.24);
+}
+
+.lead {
+  margin: 16px 0 22px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.scoreboard {
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 159, 67, 0.14), rgba(255, 209, 102, 0.08));
+  border: 1px solid rgba(255, 240, 212, 0.12);
+}
+
+.score-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#linha-musica {
+  margin: 0;
+  min-height: 3.4em;
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease, background 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+#play-btn {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #2b1b12;
+}
+
+#stop-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 240, 212, 0.24);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.guitar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  opacity: 0.18;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.35));
+}
+
+.guitar-left {
+  left: -70px;
+  bottom: 18px;
+  transform: rotate(-24deg) scale(0.72);
+}
+
+.guitar-neck {
+  position: relative;
+  width: 210px;
+  height: 24px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #9d6033, #d39a5f);
+}
+
+.guitar-neck::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -14px;
+  width: 24px;
+  height: 40px;
+  border-radius: 10px;
+  background: #e6bf8d;
+}
+
+.guitar-body {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  margin-left: -18px;
+  border-radius: 48% 52% 50% 50%;
+  background: radial-gradient(circle at 40% 34%, #efbc81 0%, #b46b2f 58%, #6d3b17 100%);
+}
+
+.guitar-hole {
+  position: absolute;
+  top: 74px;
+  left: 68px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(39, 17, 8, 0.92);
+  box-shadow: 0 0 0 8px rgba(245, 214, 172, 0.18);
+}
+
+.guitar-bridge {
+  position: absolute;
+  left: 58px;
+  bottom: 34px;
+  width: 64px;
+  height: 16px;
+  border-radius: 10px;
+  background: #4a2612;
+}
+
+.guitar-string {
+  position: absolute;
+  top: 10px;
+  width: 2px;
+  height: 172px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 240, 212, 0.24));
+}
+
+.string-1 { left: 76px; }
+.string-2 { left: 84px; }
+.string-3 { left: 92px; }
+.string-4 { left: 100px; }
+
+.skate-track {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 96px;
+  animation: drift 14s linear infinite;
+}
+
+.skate-track-one {
+  top: 10%;
+}
+
+.skate-track-two {
+  bottom: 8%;
+  animation-direction: reverse;
+  animation-duration: 18s;
+}
+
+.skate {
+  position: absolute;
+  width: 120px;
+  height: 56px;
+  transform: rotate(-10deg);
+}
+
+.skate.alt {
+  transform: rotate(8deg) scale(0.92);
+}
+
+.deck {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  width: 104px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f43, #ffd166, #7bdff2);
+  box-shadow: inset 0 0 0 2px rgba(43, 27, 18, 0.25);
+}
+
+.deck::before,
+.deck::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 246, 233, 0.6);
+}
+
+.deck::before {
+  left: 8px;
+}
+
+.deck::after {
+  right: 8px;
+}
+
+.truck {
+  position: absolute;
+  top: 31px;
+  width: 5px;
+  height: 10px;
+  background: #d8d8d8;
+}
+
+.truck-left {
+  left: 31px;
+}
+
+.truck-right {
+  right: 31px;
+}
+
+.wheel {
+  position: absolute;
+  top: 36px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1e2932;
+  border: 3px solid rgba(255, 240, 212, 0.68);
+}
+
+.wheel-left {
+  left: 18px;
+}
+
+.wheel-right {
+  right: 18px;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-12%);
+  }
+
+  to {
+    transform: translateX(12%);
+  }
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: 24px;
+  }
+
+  .panel {
+    padding: 28px;
+    border-radius: 28px;
+  }
+
+  .panel::before {
+    inset: 12px;
+    border-radius: 20px;
+  }
+
+  .lead {
+    max-width: 56ch;
+    font-size: 1.02rem;
+  }
+
+  #linha-musica {
+    font-size: 1.28rem;
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  button {
+    width: auto;
+    min-width: 180px;
+    padding: 14px 22px;
+  }
+
+  .guitar-left {
+    left: -42px;
+    bottom: 30px;
+    transform: rotate(-24deg) scale(0.92);
+  }
+
+  .skate-track {
+    left: -36%;
+    width: 172%;
+    height: 112px;
+  }
+
+  .skate-track-one {
+    top: 13%;
+  }
+
+  .skate-track-two {
+    bottom: 12%;
+  }
+
+  .skate {
+    width: 150px;
+    height: 72px;
+  }
+
+  .deck {
+    top: 16px;
+    left: 10px;
+    width: 130px;
+    height: 22px;
+  }
+
+  .truck {
+    top: 39px;
+    height: 12px;
+  }
+
+  .truck-left {
+    left: 39px;
+  }
+
+  .truck-right {
+    right: 39px;
+  }
+
+  .wheel {
+    top: 45px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .wheel-left {
+    left: 24px;
+  }
+
+  .wheel-right {
+    right: 24px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding: 32px;
+  }
+
+  .panel {
+    padding: 32px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+  }
+
+  .lead {
+    font-size: 1.05rem;
+  }
+
+  #linha-musica {
+    font-size: 1.65rem;
+  }
+
+  .guitar {
+    opacity: 0.24;
+  }
+
+  .guitar-left {
+    left: -30px;
+    bottom: 40px;
+    transform: rotate(-24deg) scale(1.15);
+  }
+
+  .skate-track {
+    left: -30%;
+    width: 160%;
+    height: 120px;
+  }
+
+  .skate-track-one {
+    top: 16%;
+  }
+
+  .skate-track-two {
+    bottom: 16%;
+  }
+
+  .skate {
+    width: 170px;
+    height: 80px;
+  }
+
+  .deck {
+    top: 18px;
+    left: 12px;
+    width: 146px;
+    height: 24px;
+  }
+
+  .deck::before,
+  .deck::after {
+    top: 3px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .deck::before {
+    left: 10px;
+  }
+
+  .deck::after {
+    right: 10px;
+  }
+
+  .truck {
+    top: 42px;
+    width: 6px;
+  }
+
+  .truck-left {
+    left: 44px;
+  }
+
+  .truck-right {
+    right: 44px;
+  }
+
+  .wheel {
+    top: 48px;
+    width: 22px;
+    height: 22px;
+    border-width: 4px;
+  }
+
+  .wheel-left {
+    left: 28px;
+  }
+
+  .wheel-right {
+    right: 28px;
+  }
+}
